@@ -40,6 +40,7 @@ footer{text-align:center;font-size:.77rem;color:#b3bcdb;padding:8px 0 24px}foote
 @media(max-width:780px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.side .window{margin:0}.shell{padding:16px}.inside{padding:20px}}
 @media(max-width:480px){.side{grid-template-columns:1fr}.topline{font-size:.66rem}.tagline{font-size:.8rem}nav .button{flex:1 1 40%;text-align:center}.inside{padding:16px}.screen{aspect-ratio:16/10}.bar{font-size:.7rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.brand{margin:22px auto;max-width:760px;line-height:0}.brand img{display:block;width:100%;height:auto}.game-capture{margin:15px 0}.game-capture a{display:block}.game-capture img{display:block;width:100%;height:auto;border:3px inset #babac4;background:#0e1831}.game-capture figcaption{font-size:.73rem;color:#4d5262;margin-top:7px}
 </style>
 </head>
 <body id="top">
@@ -48,7 +49,7 @@ footer{text-align:center;font-size:.77rem;color:#b3bcdb;padding:8px 0 24px}foote
 <div class="topline"><span>TLC SOFTWARE / PERSONAL HOMEPAGE</span><span>BRASIL • DESDE 2026 • FEITO PARA EXPLORAR</span></div>
 <header>
 <div class="eyebrow">Bem-vindo ao nosso canto da web</div>
-<h1>TLC Software</h1>
+<h1 class="brand"><img src="images/tlc-software-logo.png" alt="TLC Software" width="2176" height="736" fetchpriority="high"></h1>
 <div class="tagline">TRANSPARENT LIBRE COMPUTING</div>
 <p>Jogos independentes, software livre, ciência e imaginação.<br>Um pequeno laboratório de ideias com vontade de construir mundos.</p>
 <nav aria-label="Navegação principal"><a class="button" href="#jogos">Jogos</a><a class="button" href="#laboratorio">Laboratório</a><a class="button" href="#ideias">Nossas ideias</a><a class="button" href="https://github.com/tiago-lcustodio">GitHub ↗</a></nav>
@@ -65,7 +66,7 @@ footer{text-align:center;font-size:.77rem;color:#b3bcdb;padding:8px 0 24px}foote
 <div class="label">Selecione sua próxima aventura</div><h2 id="jogos">Mundos em construção</h2>
 <div class="projects">
 <article class="game"><div class="label">Estratégia 4X • por turnos • Python</div><h3>TLC-CIV</h3>
-<div class="screen" role="img" aria-label="Espaço reservado para uma captura real de TLC-CIV"><strong>TLC-CIV</strong><span>GALERIA EM PREPARAÇÃO / CAPTURA EM BREVE</span></div>
+<figure class="game-capture"><a href="images/tlc-civ.webp" aria-label="Abrir captura de TLC-CIV em tamanho original"><img src="images/tlc-civ.webp" alt="Partida de TLC-CIV com a civilização grega, cidades, rotas, territórios e minimapa." width="1536" height="1040" loading="lazy" decoding="async"></a><figcaption>TLC-CIV em jogo — clique na imagem para ampliar.</figcaption></figure>
 <p>Da primeira cidade às grandes decisões de uma civilização. Explore o mapa, desenvolva tecnologias e conduza seu povo entre comércio, diplomacia e guerra.</p><p class="note">Campanha jogável através de cinco eras, com adversários controlados por IA, gestão de cidades e visão urbana.</p>
 <div class="links"><a class="button" href="https://github.com/tiago-lcustodio/TLC-CIV">Código e instruções ↗</a><a href="https://github.com/tiago-lcustodio/TLC-CIV/blob/main/CHANGELOG.md">Histórico de versões</a></div></article>
 <article class="game"><div class="label">Plataforma 2D • aventura • elementos de RPG</div><h3>Coelho Happidoh: A Crise Naval de Nogard</h3>
@@ -92,7 +93,7 @@ footer{text-align:center;font-size:.77rem;color:#b3bcdb;padding:8px 0 24px}foote
 <section class="window"><div class="bar"><span>painel de bordo</span></div><div class="inside"><h2>Você está aqui.</h2><p>Na homepage da TLC Software. Escolha um projeto, conheça a proposta e acompanhe seu desenvolvimento direto na fonte.</p><div class="badges"><span class="badge">HANDCRAFTED<br>HTML</span><span class="badge">NO ADS<br>NO TRACKERS</span><span class="badge">OLD SCHOOL<br>NEW WORLDS</span></div></div></section>
 <section class="window"><div class="bar"><span>como jogar?</span></div><div class="inside"><h2>Antes de embarcar</h2><p>Os jogos destacados são projetos para computador. Cada repositório explica os requisitos e como executar a versão disponível.</p><p>Abra “Código e instruções” no jogo escolhido. Esta página não executa os jogos no navegador.</p></div></section>
 <section class="window"><div class="bar"><span>próximas páginas</span></div><div class="inside"><h2>No caderno de ideias</h2><p><strong>Chronicles of Virtude</strong><br>Uma proposta de RPG de fantasia no mundo de Virtude.</p><p><strong>City on Your Screen</strong><br>Uma proposta de simulador de construção e gestão de cidades.</p><p>Ideias do catálogo original, ainda sem uma versão pública vinculada aqui.</p></div></section>
-<section class="window"><div class="bar"><span>perguntas frequentes</span></div><div class="inside"><h2>Leia-me</h2><details><summary>Posso estudar o código?</summary><p>Os repositórios vinculados são públicos. Para reutilizar ou distribuir código, arte e áudio, consulte a licença e os avisos de cada projeto.</p></details><details><summary>Onde estão os prints?</summary><p>A galeria está em preparação. Os espaços do catálogo serão substituídos por capturas reais dos jogos.</p></details><details><summary>Como acompanhar?</summary><p>Visite o <a href="https://github.com/tiago-lcustodio">perfil no GitHub</a> e os registros de alterações dos projetos.</p></details></div></section>
+<section class="window"><div class="bar"><span>perguntas frequentes</span></div><div class="inside"><h2>Leia-me</h2><details><summary>Posso estudar o código?</summary><p>Os repositórios vinculados são públicos. Para reutilizar ou distribuir código, arte e áudio, consulte a licença e os avisos de cada projeto.</p></details><details><summary>Onde estão os prints?</summary><p>TLC-CIV já tem uma captura real no catálogo. As imagens de Happidoh e Ship War serão adicionadas em breve.</p></details><details><summary>Como acompanhar?</summary><p>Visite o <a href="https://github.com/tiago-lcustodio">perfil no GitHub</a> e os registros de alterações dos projetos.</p></details></div></section>
 </aside>
 </div>
 <footer><div class="rule" aria-hidden="true">✦ ✧ ✦</div><p><a href="#top">Voltar ao topo ↑</a> · <a href="https://github.com/tiago-lcustodio/TLC-Software-Website">Código desta homepage</a></p><p>TLC Software • Tiago Luis Custódio • 2026</p><p>Melhor visualizado com curiosidade. Compatível com o presente.</p></footer>
