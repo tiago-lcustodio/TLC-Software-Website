@@ -1,83 +1,100 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <title>TLC Software</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="TLC Software: jogos independentes, software livre, ciência e imaginação. Conheça nossos projetos e explore o código.">
+<meta name="theme-color" content="#080d28">
+<title>TLC Software • Jogos, ciência e imaginação</title>
+<style>
+:root{color-scheme:dark;--navy:#101e68;--cyan:#75fff3;--yellow:#fff49b;--ink:#151725;--paper:#deded5;--edge:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background-color:#080d28;background-image:radial-gradient(circle at 16px 22px,#fff9 1px,transparent 1.5px),radial-gradient(circle at 78px 90px,#79baff80 1px,transparent 1.5px);background-size:129px 137px,193px 181px;color:#e7e9ff;font:16px/1.65 "Courier New",monospace}
+a{color:#9dfaf2;text-underline-offset:3px}a:hover{color:#fff49b}a:focus-visible,summary:focus-visible{outline:3px solid #ff9e39;outline-offset:4px}
+.skip{position:absolute;left:12px;top:-90px;background:#fff;color:#000;padding:10px;z-index:5}.skip:focus{top:12px}
+.shell{max-width:1140px;margin:auto;padding:24px}
+.topline{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.75rem;color:#acb8d7;border-bottom:1px dashed #7180b6;padding-bottom:10px}
+header{text-align:center;padding:35px 0 24px}.eyebrow{color:var(--cyan);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase}
+h1{font-family:Georgia,serif;font-size:clamp(3rem,9vw,6.5rem);line-height:1.05;margin:16px 0;color:#fff6ae;text-shadow:3px 3px #b55239,6px 6px #000;letter-spacing:-.04em}
+.tagline{font-size:1rem;letter-spacing:.12em;color:#c9cffe}header p{max-width:670px;margin:18px auto}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:25px 0 4px}
+.button{display:inline-block;background:#d1d1c9;color:#151725;border:2px solid;border-color:#fff #555 #555 #fff;padding:7px 14px;box-shadow:2px 2px #000;font-weight:bold;text-decoration:none;font-size:.85rem}
+.button:hover{background:#fff4b5;color:#151725}.button:active{border-color:#555 #fff #fff #555}
+.ticker{border-block:1px solid #6575ba;padding:9px 15px;text-align:center;background:#101a46;color:#fff4a0;font-size:.8rem}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:22px;margin-top:26px}
+.window{background:var(--paper);color:var(--ink);border:3px solid;border-color:#f9f9ef #55596b #55596b #f9f9ef;box-shadow:5px 5px #0007;margin-bottom:24px;min-width:0}
+.bar{background:linear-gradient(90deg,#182d7f,#395ba4);color:white;padding:5px 9px;font-size:.8rem;display:flex;justify-content:space-between;gap:10px;font-weight:bold}.controls{letter-spacing:.2em;color:#e7e7d9}
+.inside{padding:24px}.window a:not(.button){color:#173b86}.window a:not(.button):hover{color:#71244c}
+h2{font: bold 1.7rem/1.2 Georgia,serif;margin:0 0 16px}h3{font:bold 1.35rem/1.25 Georgia,serif;margin:5px 0 12px}p{margin:0 0 16px}p:last-child{margin-bottom:0}
+.intro{border-left:4px solid #345c96;padding-left:16px}
+.label{font-size:.7rem;font-weight:bold;letter-spacing:.06em;text-transform:uppercase;color:#385275}
+.projects{display:grid;gap:22px}.game{border-bottom:1px dashed #929597;padding-bottom:24px}.game:last-child{border:0;padding-bottom:0}
+.screen{aspect-ratio:16/8;display:grid;place-content:center;text-align:center;gap:8px;background-color:#0e1831;background-image:linear-gradient(#74a9c010 1px,transparent 1px),linear-gradient(90deg,#74a9c010 1px,transparent 1px);background-size:20px 20px;border:3px inset #babac4;color:#a9cbd7;margin:15px 0;font-size:.73rem;padding:20px}
+.screen strong{font-size:clamp(1.5rem,5vw,2.7rem);letter-spacing:.1em;color:#a4e6cf;font-family:Georgia,serif}.screen.ship strong{color:#b5bdff}.screen.rabbit strong{color:#f2d99d}.screen span{border-top:1px solid #587485;padding-top:8px}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.note{font-size:.78rem;color:#4d5262}.side .inside{padding:17px}.side h2{font-size:1.25rem}.side p,.side li{font-size:.83rem}.side ul{padding-left:19px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.badge{border:2px outset #d3d8ed;background:#142455;color:#eff5ff;padding:3px 8px;font:bold .65rem/1.3 "Courier New",monospace;text-align:center}
+.small-project{padding:16px 0;border-top:1px dotted #929597}.small-project:first-of-type{border:0;padding-top:0}.small-project h3{font-size:1.15rem}
+details{border-top:1px dashed #929597;padding:14px 0}summary{cursor:pointer;font-weight:bold}details p{margin-top:12px;font-size:.9rem}
+footer{text-align:center;font-size:.77rem;color:#b3bcdb;padding:8px 0 24px}footer p{margin:9px 0}.rule{color:#91b5ef;letter-spacing:.35em;margin:25px 0}
+@media(max-width:780px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.side .window{margin:0}.shell{padding:16px}.inside{padding:20px}}
+@media(max-width:480px){.side{grid-template-columns:1fr}.topline{font-size:.66rem}.tagline{font-size:.8rem}nav .button{flex:1 1 40%;text-align:center}.inside{padding:16px}.screen{aspect-ratio:16/10}.bar{font-size:.7rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
-
-<body bgcolor="#000000" text="#00FF00" link="#FFFF00" vlink="#FF9900" alink="#FFFFFF">
-
-  <center>
-    <h1>*** TLC Software ***</h1>
-    <h3>Free Software, Games, Science and Imagination</h3>
-    <hr width="80%">
-  </center>
-
-  <h2>About TLC Software</h2>
-
-  <p>
-    TLC Software is a small software and game development initiative created to explore ideas, build educational tools and develop independent games with creativity, technical curiosity and social purpose. We are based on the principles of internet democratization, free and open-source software, and the defense of national and international research and science, especially in emerging countries. Our goal is to create projects that can be studied, modified, shared and improved by anyone interested in technology, education and digital culture.
-  </p>
-
-  <hr>
-
-  <h2>Our Ideas</h2>
-
-  <h3>Democratic Technology and Free Software</h3>
-
-  <p>
-    We believe that technology should not be restricted to large corporations or closed environments. Software can be a powerful tool for education, creativity and autonomy when people are allowed to understand how it works. For this reason, TLC Software values free software, open knowledge and accessible development practices.
-  </p>
-
-  <p>
-    Our software and games are planned as open-source projects, available for consultation, learning and experimentation. More than finished products, they are intended to become educational resources, allowing students, developers, researchers and curious people to analyze their structure, adapt their code and learn from their development process.
-  </p>
-
-  <h3>Research, Security and University Autonomy</h3>
-
-  <p>
-    TLC Software is also concerned with the security and autonomy of university research in Brazil and around the world. Scientific development depends on digital tools that are transparent, reliable and not completely dependent on external commercial platforms. Open and auditable technologies can strengthen academic independence, protect research data and encourage collaboration between institutions, especially in countries that seek greater technological sovereignty.
-  </p>
-
-  <hr>
-
-  <h2>Projects in Progress</h2>
-
-  <ul>
-    <li>
-      <b>TLC Civ</b> - our own version inspired by the classic Civilization-style strategy game.
-    </li>
-    <li>
-      <b>Chronicles of Virtude</b> - a medieval fantasy RPG set in the world of Virtude.
-    </li>
-    <li>
-      <b>City on Your Screen</b> - a city-building simulator inspired by games like SimCity.
-    </li>
-    <li>
-      <b>Fast Rabbit</b> - a simple platform game where you control the Fast Rabbit.
-    </li>
-    <li>
-      <b>Ship War</b> - a simple spaceship game where you are a fugitive who must save the galaxy.
-    </li>
-  </ul>
-
-  <p>
-    These projects will gradually be updated with progress reports, news, development notes and repository links as they evolve.
-  </p>
-
-  <hr>
-
-  <center>
-    <p>
-      <b>Created by Tiago Luis Custodio - 2026</b>
-    </p>
-
-    <p>
-      <marquee behavior="alternate" scrollamount="5">
-        Welcome to TLC Software! Transparent Libre Computing.
-      </marquee>
-    </p>
-  </center>
-
-</body>
-</html>
+<body id="top">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<div class="shell">
+<div class="topline"><span>TLC SOFTWARE / PERSONAL HOMEPAGE</span><span>BRASIL • DESDE 2026 • FEITO PARA EXPLORAR</span></div>
+<header>
+<div class="eyebrow">Bem-vindo ao nosso canto da web</div>
+<h1>TLC Software</h1>
+<div class="tagline">TRANSPARENT LIBRE COMPUTING</div>
+<p>Jogos independentes, software livre, ciência e imaginação.<br>Um pequeno laboratório de ideias com vontade de construir mundos.</p>
+<nav aria-label="Navegação principal"><a class="button" href="#jogos">Jogos</a><a class="button" href="#laboratorio">Laboratório</a><a class="button" href="#ideias">Nossas ideias</a><a class="button" href="https://github.com/tiago-lcustodio">GitHub ↗</a></nav>
+</header>
+<div class="ticker">★ Código para explorar. Mundos para descobrir. Conhecimento para compartilhar. ★</div>
+<div class="layout">
+<main id="conteudo">
+<section class="window" aria-labelledby="sobre"><div class="bar"><span>bem-vindo.txt</span><span class="controls" aria-hidden="true">_ □ ×</span></div><div class="inside">
+<div class="label">Independente • experimental • brasileiro</div><h2 id="sobre">Programar também é imaginar.</h2>
+<p class="intro">A TLC Software é uma iniciativa de Tiago Luis Custódio dedicada a criar jogos, ferramentas e experiências digitais que aproximam tecnologia, educação e cultura.</p>
+<p>Por aqui, desenvolvimento é um processo aberto: experimentar, jogar, aprender e melhorar. Os projetos têm ritmos próprios e continuam em construção — o código e a documentação são o melhor lugar para acompanhar cada um.</p>
+</div></section>
+<section class="window" aria-labelledby="jogos"><div class="bar"><span>catálogo / jogos</span><span class="controls" aria-hidden="true">_ □ ×</span></div><div class="inside">
+<div class="label">Selecione sua próxima aventura</div><h2 id="jogos">Mundos em construção</h2>
+<div class="projects">
+<article class="game"><div class="label">Estratégia 4X • por turnos • Python</div><h3>TLC-CIV</h3>
+<div class="screen" role="img" aria-label="Espaço reservado para uma captura real de TLC-CIV"><strong>TLC-CIV</strong><span>GALERIA EM PREPARAÇÃO / CAPTURA EM BREVE</span></div>
+<p>Da primeira cidade às grandes decisões de uma civilização. Explore o mapa, desenvolva tecnologias e conduza seu povo entre comércio, diplomacia e guerra.</p><p class="note">Campanha jogável através de cinco eras, com adversários controlados por IA, gestão de cidades e visão urbana.</p>
+<div class="links"><a class="button" href="https://github.com/tiago-lcustodio/TLC-CIV">Código e instruções ↗</a><a href="https://github.com/tiago-lcustodio/TLC-CIV/blob/main/CHANGELOG.md">Histórico de versões</a></div></article>
+<article class="game"><div class="label">Plataforma 2D • aventura • elementos de RPG</div><h3>Coelho Happidoh: A Crise Naval de Nogard</h3>
+<div class="screen rabbit" role="img" aria-label="Espaço reservado para uma captura real de Coelho Happidoh"><strong>HAPPIDOH</strong><span>ARQUIVOS DE OLEAKIA / CAPTURA EM BREVE</span></div>
+<p>Uma jornada pelo mundo de Virtude com Happidoh, Forty e Form. Explore caminhos, encontre comunidades e atravesse o estreito rumo a Nogard.</p><p class="note">Campanha com 25 fases, heróis com habilidades próprias, equipamentos, missões pessoais e troca de protagonista nos acampamentos.</p>
+<div class="links"><a class="button" href="https://github.com/tiago-lcustodio/CoelhoHappidoh">Código e instruções ↗</a></div></article>
+<article class="game"><div class="label">Ação espacial • tiro vertical • exploração</div><h3>Ship War</h3>
+<div class="screen ship" role="img" aria-label="Espaço reservado para uma captura real de Ship War"><strong>SHIP WAR</strong><span>TRANSMISSÃO AGUARDANDO / CAPTURA EM BREVE</span></div>
+<p>Combate espacial em uma aventura retrofuturista. Uma nave, uma fuga e uma galáxia a descobrir, combinando ação com exploração, comércio e elementos leves de RPG.</p><p class="note">Projeto em desenvolvimento. Consulte o repositório para conhecer a versão disponível e as instruções de execução.</p>
+<div class="links"><a class="button" href="https://github.com/tiago-lcustodio/Ship-War">Código e instruções ↗</a></div></article>
+</div></div></section>
+<section class="window" aria-labelledby="laboratorio"><div class="bar"><span>laboratório / além dos jogos</span><span class="controls" aria-hidden="true">_ □ ×</span></div><div class="inside"><h2 id="laboratorio">Outras conexões</h2>
+<article class="small-project"><div class="label">Comunidade & cultura digital</div><h3>OurPlace</h3><p>Uma rede social própria para cultivar amizades, comunidades e conversas, com acesso por convite.</p><a href="https://ourplacenetwork.netlify.app/">Visitar o OurPlace ↗</a> · <a href="https://github.com/tiago-lcustodio/OurPlace">Repositório</a></article>
+<article class="small-project"><div class="label">Pesquisa & internet das coisas</div><h3>Tolerância a falhas em IoT</h3><p>Experimentos e ferramentas para estudar a continuidade da comunicação MQTT diante de falhas, desconexões e mudanças nas condições do sistema.</p><a href="https://github.com/tiago-lcustodio/adaptive_middleware">Middleware adaptativo ↗</a> · <a href="https://github.com/tiago-lcustodio/AvaliacaoEstrategiasToleranciaFalhas">Avaliação experimental</a></article>
+<article class="small-project"><div class="label">Universo criativo</div><h3>Virtude</h3><p>O universo de fantasia que também inspira as aventuras de Happidoh. Um espaço de histórias, personagens e construção de mundo.</p><a href="https://github.com/tiago-lcustodio/virtude-wikia">Explorar o projeto ↗</a></article>
+</div></section>
+<section class="window" aria-labelledby="ideias"><div class="bar"><span>manifesto.txt</span><span class="controls" aria-hidden="true">_ □ ×</span></div><div class="inside"><h2 id="ideias">Tecnologia com autonomia</h2>
+<p>Acreditamos numa internet que as pessoas possam compreender, criar e transformar. Software livre, conhecimento aberto e educação ajudam a ampliar essa possibilidade.</p>
+<p>Defendemos a pesquisa científica, a colaboração e a autonomia das universidades, no Brasil e no mundo, especialmente em países emergentes. Ferramentas transparentes e auditáveis podem fortalecer essa independência.</p>
+<p>Nos jogos, buscamos a mesma curiosidade: sistemas que convidem a explorar, arte que ganhe vida pelo código e mundos que tenham algo a contar.</p>
+</div></section>
+</main>
+<aside class="side" aria-label="Informações e atalhos">
+<section class="window"><div class="bar"><span>painel de bordo</span></div><div class="inside"><h2>Você está aqui.</h2><p>Na homepage da TLC Software. Escolha um projeto, conheça a proposta e acompanhe seu desenvolvimento direto na fonte.</p><div class="badges"><span class="badge">HANDCRAFTED<br>HTML</span><span class="badge">NO ADS<br>NO TRACKERS</span><span class="badge">OLD SCHOOL<br>NEW WORLDS</span></div></div></section>
+<section class="window"><div class="bar"><span>como jogar?</span></div><div class="inside"><h2>Antes de embarcar</h2><p>Os jogos destacados são projetos para computador. Cada repositório explica os requisitos e como executar a versão disponível.</p><p>Abra “Código e instruções” no jogo escolhido. Esta página não executa os jogos no navegador.</p></div></section>
+<section class="window"><div class="bar"><span>próximas páginas</span></div><div class="inside"><h2>No caderno de ideias</h2><p><strong>Chronicles of Virtude</strong><br>Uma proposta de RPG de fantasia no mundo de Virtude.</p><p><strong>City on Your Screen</strong><br>Uma proposta de simulador de construção e gestão de cidades.</p><p>Ideias do catálogo original, ainda sem uma versão pública vinculada aqui.</p></div></section>
+<section class="window"><div class="bar"><span>perguntas frequentes</span></div><div class="inside"><h2>Leia-me</h2><details><summary>Posso estudar o código?</summary><p>Os repositórios vinculados são públicos. Para reutilizar ou distribuir código, arte e áudio, consulte a licença e os avisos de cada projeto.</p></details><details><summary>Onde estão os prints?</summary><p>A galeria está em preparação. Os espaços do catálogo serão substituídos por capturas reais dos jogos.</p></details><details><summary>Como acompanhar?</summary><p>Visite o <a href="https://github.com/tiago-lcustodio">perfil no GitHub</a> e os registros de alterações dos projetos.</p></details></div></section>
+</aside>
+</div>
+<footer><div class="rule" aria-hidden="true">✦ ✧ ✦</div><p><a href="#top">Voltar ao topo ↑</a> · <a href="https://github.com/tiago-lcustodio/TLC-Software-Website">Código desta homepage</a></p><p>TLC Software • Tiago Luis Custódio • 2026</p><p>Melhor visualizado com curiosidade. Compatível com o presente.</p></footer>
+</div>
+</body></html>
